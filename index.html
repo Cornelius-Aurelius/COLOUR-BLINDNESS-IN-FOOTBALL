@@ -108,6 +108,24 @@
       footer button{min-height:38px;}
     }
     @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important;}}
+
+    /* Keep the reader within the available screen, including notched phones and short landscape windows. */
+    :root{--safeLeft:env(safe-area-inset-left,0px);--safeRight:env(safe-area-inset-right,0px);}
+    #app{padding-inline:var(--safeLeft) var(--safeRight);}
+    #page{width:min(980px,100%);min-width:0;}
+    .top-actions{flex-shrink:0;}
+    .book-title strong{white-space:normal;line-height:1.15;overflow-wrap:break-word;}
+    footer{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);}
+    #drawer,#tocPanel{padding-inline:max(14px,var(--safeLeft)) max(14px,var(--safeRight));}
+    .modal-head h2,.menu-grid button,.menu-grid a,.toc-list button{min-width:0;overflow-wrap:anywhere;}
+    .toc-list{max-height:min(calc(var(--vh) - 160px),60dvh);}
+    @media(max-width:380px){
+      header{gap:8px;}
+      .book-title strong{letter-spacing:.08em;}
+    }
+    @media(orientation:landscape) and (max-height:520px){
+      .toc-list{max-height:55dvh;}
+    }
   </style>
 </head>
 <body class="theme-dark">
